@@ -47,3 +47,17 @@
               (when (= (get d :id) pid)
                 (put *vcs-pids* buf nil)
                 (gutter/provider-update ":git-signs" buf cells)))))))))
+
+(command/define "git-merge-conflicts"
+  (fn [&]
+    (when-let [buf (buffer/current)]
+      (def text (buffer/slice buf 0 (buffer/len buf)))
+      (def conflicts (vc/merge-conflicts text))
+      (editor/echo (string "Git merge conflicts: " (length conflicts))))))
+
+(command/define "git-rebase-summary"
+  (fn [&]
+    (when-let [buf (buffer/current)]
+      (def text (buffer/slice buf 0 (buffer/len buf)))
+      (def entries (vc/rebase-parse text))
+      (editor/echo (string "Rebase todo entries: " (length entries))))))
